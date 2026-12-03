@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b2d">
+  <meta name="description" content="Anurudh Studio is an MSME-registered Indian software development enterprise building Android and mobile applications, cloud backends, and digital products.">
+  <title>Anurudh Studio | Mobile App Development</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #101b2d;
+      --navy-soft: #17263d;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --surface: #f5f8fc;
+      --white: #fff;
+      --radius: 18px;
+      --shadow: 0 18px 50px rgba(15, 23, 42, .08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--white);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .container { width: min(1120px, calc(100% - 44px)); margin-inline: auto; }
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      border-bottom: 1px solid rgba(226, 232, 240, .82);
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: 1.08rem;
+      font-weight: 760;
+      letter-spacing: -.035em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      place-items: center;
+      border-radius: 11px;
+      color: white;
+      background: var(--blue);
+    }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.8vw, 34px);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .nav-links a {
+      color: #475569;
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 570;
+      transition: color .18s ease;
+    }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--blue); }
+    .nav-links .nav-cta {
+      padding: 10px 16px;
+      border-radius: 10px;
+      color: white;
+      background: var(--blue);
+    }
+    .nav-links .nav-cta:hover, .nav-links .nav-cta:focus-visible { color: white; background: var(--blue-dark); }
+    .menu-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      color: var(--navy);
+      background: white;
+      cursor: pointer;
+    }
+    .menu-toggle svg { width: 21px; height: 21px; vertical-align: middle; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(82px, 12vw, 144px) 0 clamp(80px, 11vw, 130px);
+      color: white;
+      background:
+        radial-gradient(ellipse at 82% 25%, rgba(37, 99, 235, .35), transparent 34%),
+        radial-gradient(ellipse at 8% 100%, rgba(56, 189, 248, .12), transparent 34%),
+        var(--navy);
+    }
+    .hero::after {
+      position: absolute;
+      right: -100px;
+      bottom: -240px;
+      width: 550px;
+      height: 550px;
+      border: 1px solid rgba(147, 197, 253, .13);
+      border-radius: 50%;
+      box-shadow: 0 0 0 55px rgba(147, 197, 253, .035), 0 0 0 110px rgba(147, 197, 253, .025);
+      content: "";
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      color: #bfdbfe;
+      font-size: .79rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { width: 24px; height: 2px; background: #60a5fa; content: ""; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 790px;
+      margin-bottom: 22px;
+      font-size: clamp(2.55rem, 6vw, 4.65rem);
+      line-height: 1.08;
+      letter-spacing: -.055em;
+    }
+    .hero-copy {
+      max-width: 680px;
+      margin-bottom: 32px;
+      color: #cbd5e1;
+      font-size: clamp(1.02rem, 2vw, 1.16rem);
+      line-height: 1.8;
+    }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      color: white;
+      background: var(--blue);
+      text-decoration: none;
+      font-size: .93rem;
+      font-weight: 680;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: var(--blue-dark); }
+    .button svg { width: 17px; height: 17px; }
+    .button-secondary { border-color: rgba(203, 213, 225, .35); background: transparent; }
+    .button-secondary:hover { background: rgba(255,255,255,.08); }
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 26px;
+      margin-top: 43px;
+      color: #cbd5e1;
+      font-size: .86rem;
+    }
+    .trust-item { display: inline-flex; align-items: center; gap: 8px; }
+    .trust-item svg { width: 17px; height: 17px; color: #60a5fa; }
+
+    section { padding: clamp(70px, 9vw, 104px) 0; }
+    .section-heading { max-width: 680px; margin-bottom: 42px; }
+    .section-kicker {
+      display: block;
+      margin-bottom: 11px;
+      color: var(--blue);
+      font-size: .77rem;
+      font-weight: 750;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin-bottom: 13px;
+      color: var(--navy);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.16;
+      letter-spacing: -.045em;
+    }
+    .section-heading p { margin-bottom: 0; color: var(--muted); font-size: 1.04rem; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 52px; align-items: center; }
+    .about-copy p { margin-bottom: 16px; color: #526176; }
+    .about-copy strong { color: var(--navy); }
+    .registration-panel {
+      padding: 28px;
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #eff6ff, #fff 75%);
+    }
+    .panel-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 20px;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--blue);
+      background: #dbeafe;
+    }
+    .panel-icon svg { width: 24px; height: 24px; }
+    .registration-panel h3 { margin-bottom: 7px; color: var(--navy); font-size: 1.1rem; }
+    .registration-panel p { margin-bottom: 14px; color: var(--muted); font-size: .9rem; }
+    .registration-number {
+      display: block;
+      overflow-wrap: anywhere;
+      padding: 12px 14px;
+      border: 1px solid #dbeafe;
+      border-radius: 9px;
+      color: #1e40af;
+      background: rgba(255,255,255,.8);
+      font-size: .89rem;
+      font-weight: 720;
+      letter-spacing: .015em;
+    }
+
+    .services-section { background: var(--surface); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .service-card {
+      min-height: 248px;
+      padding: 27px 25px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: 0 6px 22px rgba(15, 23, 42, .025);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service-icon {
+      display: grid;
+      width: 48px;
+      height: 48px;
+      margin-bottom: 23px;
+      place-items: center;
+      border-radius: 13px;
+      color: var(--blue);
+      background: #eff6ff;
+    }
+    .service-icon svg { width: 24px; height: 24px; }
+    .service-card h3 { margin-bottom: 10px; color: var(--navy); font-size: 1.12rem; letter-spacing: -.02em; }
+    .service-card p { margin-bottom: 0; color: var(--muted); font-size: .93rem; }
+
+    .contact-section { background: white; }
+    .contact-layout { display: grid; grid-template-columns: .78fr 1.22fr; gap: 48px; align-items: start; }
+    .contact-intro p { color: var(--muted); }
+    .contact-note {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 15px 16px;
+      border-radius: 12px;
+      color: #475569;
+      background: #f1f5f9;
+      font-size: .86rem;
+    }
+    .contact-note svg { flex: 0 0 19px; width: 19px; height: 19px; color: var(--blue); }
+    .business-card {
+      padding: clamp(23px, 4vw, 36px);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+      box-shadow: var(--shadow);
+    }
+    .business-card-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 23px;
+      border-bottom: 1px solid var(--line);
+    }
+    .business-card-head .brand-mark { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 13px; }
+    .business-card-head h3 { margin: 0 0 2px; color: var(--navy); font-size: 1.17rem; }
+    .business-card-head p { margin: 0; color: var(--muted); font-size: .83rem; }
+    .business-details { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; }
+    .detail {
+      min-width: 0;
+      padding: 18px 0;
+      border-bottom: 1px solid #edf1f6;
+    }
+    .detail:last-child, .detail:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+    .detail-label {
+      display: block;
+      margin-bottom: 5px;
+      color: #7b8798;
+      font-size: .72rem;
+      font-weight: 720;
+      letter-spacing: .075em;
+      text-transform: uppercase;
+    }
+    .detail-value {
+      display: block;
+      color: #243248;
+      font-size: .9rem;
+      font-weight: 610;
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+    .detail-value a { color: var(--blue); text-decoration: none; }
+    .detail-value a:hover { text-decoration: underline; }
+
+    .footer {
+      padding: 28px 0;
+      color: #cbd5e1;
+      background: var(--navy);
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .copyright { margin: 0; font-size: .84rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .footer-links button {
+      padding: 0;
+      border: 0;
+      color: #cbd5e1;
+      background: transparent;
+      cursor: pointer;
+      font-size: .84rem;
+    }
+    .footer-links button:hover { color: white; text-decoration: underline; }
+    .modal {
+      position: fixed;
+      z-index: 50;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(8, 15, 28, .68);
+    }
+    .modal[aria-hidden="false"] { display: flex; }
+    .modal-dialog {
+      width: min(680px, 100%);
+      max-height: min(82vh, 760px);
+      overflow: auto;
+      padding: clamp(23px, 5vw, 38px);
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 25px 80px rgba(0,0,0,.25);
+    }
+    .modal-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .modal-header h2 { margin-bottom: 17px; font-size: 1.8rem; }
+    .modal-close {
+      display: grid;
+      flex: 0 0 38px;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--navy);
+      background: white;
+      cursor: pointer;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+    .modal-content { color: #526176; font-size: .94rem; }
+    .modal-content h3 { margin: 20px 0 7px; color: var(--navy); font-size: 1rem; }
+    .modal-content p { margin-bottom: 12px; }
+    .modal-content ul { padding-left: 21px; }
+    .modal-content a { color: var(--blue); }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 1px);
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 9px 22px 17px;
+        border-bottom: 1px solid var(--line);
+        background: white;
+        box-shadow: 0 14px 20px rgba(15, 23, 42, .06);
+      }
+      .nav-links[data-open="true"] { display: flex; flex-direction: column; }
+      .nav-links a { display: block; padding: 12px 4px; }
+      .nav-links .nav-cta { margin-top: 7px; padding: 11px 15px; text-align: center; }
+      .about-grid, .contact-layout { grid-template-columns: 1fr; gap: 30px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: initial; }
+      .contact-layout { gap: 25px; }
+    }
+    @media (max-width: 520px) {
+      .container { width: min(100% - 34px, 1120px); }
+      .hero { padding: 75px 0 70px; }
+      h1 { font-size: clamp(2.35rem, 11vw, 3.2rem); }
+      .trust-row { gap: 11px 17px; }
+      .business-details { grid-template-columns: 1fr; }
+      .detail, .detail:last-child, .detail:nth-last-child(2):nth-child(odd) { border-bottom: 1px solid #edf1f6; }
+      .detail:last-child { border-bottom: 0; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer-links { gap: 17px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Anurudh Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M5 18 12 5l7 13M8 13h8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        Anurudh Studio
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-links">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <ul class="nav-links" id="primary-links" data-open="false">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#privacy" data-modal-open="privacy">Privacy Policy</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <span class="eyebrow">Software &amp; Mobile App Development</span>
+          <h1>Building Fast, Reliable Android &amp; Mobile Applications</h1>
+          <p class="hero-copy">Anurudh Studio is an MSME-registered mobile app development studio specializing in Android, React Native, and cloud backend solutions. We build thoughtful digital products designed for reliability, usability, and long-term growth.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">
+              Contact Us
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-secondary" href="#services">Explore our services</a>
+          </div>
+          <div class="trust-row" aria-label="Business credentials">
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+              MSME-registered enterprise
+            </span>
+            <span class="trust-item">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 4.5 6v5.3c0 4.5 3.2 8.6 7.5 9.7 4.3-1.1 7.5-5.2 7.5-9.7V6L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Built for dependable experiences
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <div class="section-heading">
+            <span class="section-kicker">About Anurudh Studio</span>
+            <h2>Technology built with purpose.</h2>
+          </div>
+          <div class="about-copy">
+            <p><strong>Anurudh Studio</strong> is a registered Indian software development enterprise founded by Anurudh Kol. We focus on designing, developing, and publishing high-quality consumer and utility applications on the Google Play Store.</p>
+            <p>As an MSME-registered business, we bring a product-focused approach to Android development, cross-platform applications, and cloud services. Our goal is to deliver useful, dependable software experiences to people and businesses.</p>
+          </div>
+        </div>
+        <aside class="registration-panel" aria-label="Business registration">
+          <span class="panel-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 20V5.8A1.8 1.8 0 0 1 6.8 4h10.4A1.8 1.8 0 0 1 19 5.8V20M3 20h18M9 8h6M9 12h6M9 16h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <h3>Registered Indian Enterprise</h3>
+          <p>Udyam Registration Number</p>
+          <span class="registration-number">UDYAM-MP-50-0011927</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-kicker">What we do</span>
+          <h2>Services for the full app lifecycle.</h2>
+          <p>From the first product build to ongoing releases, we help bring useful mobile software to market and keep it working well.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="6" y="2.8" width="12" height="18.4" rx="2.3" stroke="currentColor" stroke-width="1.7"/><path d="M10 5.8h4M11 18.2h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <h3>Android App Development</h3>
+            <p>Modern Android and cross-platform applications built with React Native and Expo, with a focus on performance and intuitive user experiences.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M7.2 18.5H6a4 4 0 0 1-.7-7.9A6.7 6.7 0 0 1 18 9.2a4.7 4.7 0 0 1-.2 9.3h-1.1M12 12v9m-3-3 3 3 3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>Cloud Backend &amp; Database Integration</h3>
+            <p>Secure, scalable application backends and database integrations using Supabase and Firebase to support dependable digital products.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v3m0 12v3M4.2 6.2l2.1 2.1m11.4 7.4 2.1 2.1M3 12h3m12 0h3M4.2 17.8l2.1-2.1m11.4-7.4 2.1-2.1M12 8.2l1.2 2.4 2.7.4-1.9 1.9.4 2.7-2.4-1.3-2.4 1.3.4-2.7-1.9-1.9 2.7-.4L12 8.2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <h3>App Publishing &amp; Maintenance</h3>
+            <p>Practical release support, Play Store publishing assistance, updates, and ongoing maintenance to keep apps current and reliable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-intro">
+          <span class="section-kicker">Official business details</span>
+          <h2>Contact Anurudh Studio.</h2>
+          <p>For business, app development, and organization verification enquiries, use the official contact details below.</p>
+          <div class="contact-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span>For business, app development, and organization verification enquiries, contact us using the details in our official business information card.</span>
+          </div>
+        </div>
+        <div class="business-card">
+          <div class="business-card-head">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M5 18 12 5l7 13M8 13h8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <div>
+              <h3>Anurudh Studio</h3>
+              <p>Official business information</p>
+            </div>
+          </div>
+          <div class="business-details">
+            <div class="detail">
+              <span class="detail-label">Legal Entity Name</span>
+              <span class="detail-value">Anurudh Studio</span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">Udyam Registration Number</span>
+              <span class="detail-value">UDYAM-MP-50-0011927</span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">Registered Office Address</span>
+              <span class="detail-value">Ward No. 10, Jhiriya Tola, Village Bharewa, Block Manpur, Road Bharewa, Umaria, District Umaria, Madhya Pradesh 484661, India</span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">Email</span>
+              <span class="detail-value"><a href="mailto:raniruddh74@gmail.com">raniruddh74@gmail.com</a></span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">Phone</span>
+              <span class="detail-value"><a href="tel:+916265321916">+91 6265321916</a></span>
+            </div>
+            <div class="detail">
+              <span class="detail-label">Business Hours</span>
+              <span class="detail-value">Monday – Saturday, 10:00 AM – 6:00 PM IST</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="copyright">© 2026 Anurudh Studio. All Rights Reserved.</p>
+      <div class="footer-links">
+        <button type="button" data-modal-open="privacy">Privacy Policy</button>
+        <button type="button" data-modal-open="terms">Terms of Service</button>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title" aria-hidden="true">
+    <div class="modal-dialog" tabindex="-1">
+      <div class="modal-header">
+        <h2 id="privacy-title">Privacy Policy</h2>
+        <button class="modal-close" type="button" aria-label="Close privacy policy">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p><strong>Anurudh Studio</strong> respects your privacy. This policy describes how information may be handled when you visit this website or use applications published by Anurudh Studio.</p>
+        <h3>Information you provide</h3>
+        <p>If you contact us, we may use the details you submit, such as your name, email address, or message, only to respond to your enquiry and manage our business communications.</p>
+        <h3>Application data</h3>
+        <p>Our applications may process information needed to provide their features, maintain security, and improve reliability. The information collected depends on the individual app and its functionality. App-specific disclosures should be reviewed on the relevant Google Play listing and within the app.</p>
+        <h3>Sharing and retention</h3>
+        <p>We do not sell personal information. Information may be handled by service providers that support app hosting, analytics, or communications, subject to their own privacy practices. We retain information only as needed for its stated purpose, legal obligations, or legitimate business needs.</p>
+        <h3>Your choices and contact</h3>
+        <p>You may contact us with privacy questions or requests at <a href="mailto:raniruddh74@gmail.com">raniruddh74@gmail.com</a> or by using the official contact details on this page.</p>
+        <p><strong>Policy updates:</strong> We may update this policy as our services evolve. The current version will be posted on this website.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="terms-modal" role="dialog" aria-modal="true" aria-labelledby="terms-title" aria-hidden="true">
+    <div class="modal-dialog" tabindex="-1">
+      <div class="modal-header">
+        <h2 id="terms-title">Terms of Service</h2>
+        <button class="modal-close" type="button" aria-label="Close terms of service">&times;</button>
+      </div>
+      <div class="modal-content">
+        <p>These terms apply to your use of the Anurudh Studio website and, where applicable, our services. By using this website, you agree to use it lawfully and not to disrupt its operation or misuse its content.</p>
+        <h3>Services and information</h3>
+        <p>Information on this website is provided for general business and service enquiries. Project scope, delivery timelines, fees, and other commercial terms are agreed separately in writing before work begins.</p>
+        <h3>Intellectual property</h3>
+        <p>Unless otherwise stated, website content and branding belong to Anurudh Studio. You may not reproduce or use them commercially without prior written permission. Rights to commissioned work are governed by the relevant project agreement.</p>
+        <h3>Third-party services</h3>
+        <p>Our website, applications, or services may rely on third-party platforms. Their services are subject to their own terms and policies, and Anurudh Studio is not responsible for third-party services outside its control.</p>
+        <h3>Updates and contact</h3>
+        <p>We may update these terms from time to time by publishing a revised version on this page. For questions about these terms, contact Anurudh Studio using the official business contact details listed on this website.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var menuButton = document.querySelector(".menu-toggle");
+      var navLinks = document.querySelector(".nav-links");
+      var modals = Array.prototype.slice.call(document.querySelectorAll(".modal"));
+      var lastFocusedElement = null;
+
+      function closeMenu() {
+        navLinks.setAttribute("data-open", "false");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open navigation menu");
+      }
+
+      menuButton.addEventListener("click", function () {
+        var isOpen = navLinks.getAttribute("data-open") === "true";
+        navLinks.setAttribute("data-open", String(!isOpen));
+        menuButton.setAttribute("aria-expanded", String(!isOpen));
+        menuButton.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      });
+
+      navLinks.addEventListener("click", function (event) {
+        if (event.target.closest("a")) closeMenu();
+      });
+
+      function closeModal(modal) {
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (!modals.some(function (item) { return item.getAttribute("aria-hidden") === "false"; }) && lastFocusedElement) {
+          lastFocusedElement.focus();
+        }
+      }
+
+      document.querySelectorAll("[data-modal-open]").forEach(function (trigger) {
+        trigger.addEventListener("click", function (event) {
+          event.preventDefault();
+          var modal = document.getElementById(trigger.getAttribute("data-modal-open") + "-modal");
+          if (!modal) return;
+          lastFocusedElement = trigger;
+          closeMenu();
+          modal.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+          modal.querySelector(".modal-close").focus();
+        });
+      });
+
+      modals.forEach(function (modal) {
+        modal.querySelector(".modal-close").addEventListener("click", function () { closeModal(modal); });
+        modal.addEventListener("click", function (event) {
+          if (event.target === modal) closeModal(modal);
+        });
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          modals.forEach(function (modal) {
+            if (modal.getAttribute("aria-hidden") === "false") closeModal(modal);
+          });
+          closeMenu();
+        }
+      });
+    }());
+  </script>
+</body>
+</html>
